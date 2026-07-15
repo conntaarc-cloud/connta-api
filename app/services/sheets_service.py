@@ -1,8 +1,9 @@
+import json
 import gspread
 from google.oauth2.service_account import Credentials
 
 from app.config import (
-    GOOGLE_CREDENTIALS,
+    GOOGLE_CREDENTIALS_JSON,
     GOOGLE_SHEET_ID,
     GOOGLE_SHEET_NAME,
 )
@@ -17,8 +18,13 @@ def ler_planilha():
     print("NOVO SHEETS_SERVICE EXECUTANDO")
     print("=" * 60)
 
-    credentials = Credentials.from_service_account_file(
-        GOOGLE_CREDENTIALS,
+    if not GOOGLE_CREDENTIALS_JSON:
+        raise Exception("Variável GOOGLE_CREDENTIALS_JSON não encontrada.")
+
+    credenciais = json.loads(GOOGLE_CREDENTIALS_JSON)
+
+    credentials = Credentials.from_service_account_info(
+        credenciais,
         scopes=SCOPES
     )
 
